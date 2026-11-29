@@ -96,3 +96,28 @@ building and both solves.
 ```
 .venv\Scripts\python benchmark.py
 ```
+
+Results on a 16-thread Windows laptop, median of three runs per instance
+(full table in `results/benchmark.md`, per instance in `results/benchmark.csv`):
+
+| Group | Instances | Mean | Max |
+|---|---:|---:|---:|
+| Examples 1-8 (small) | 8 | 10 ms | 31 ms |
+| Examples 9-15 (medium) | 7 | 91 ms | 283 ms |
+| Examples 16-19 (large) | 4 | 3.8 s | 7.7 s |
+| 3-, 4-, 5-constraint (10 steps, 50 users) | 60 | 27 ms | 80 ms |
+| 4-constraint-hard (60 steps, 500 users) | 20 | 6.5 s | 14.5 s |
+
+`results/tuning/` holds the three parameter settings tried on the hard set.
+
+## Comparison with another implementation
+
+`compare.py` runs a second `Solver` on the same instances, times both the same
+way and verifies every answer. Results against Mashhood's `wsp.py` (branch
+`mashhood`) are in `results/compare-*.md`:
+
+* 215 small and medium instances: identical verdicts on satisfiability and
+  uniqueness; all assignments valid.
+* 10 large instances, `wsp.py` given 16 workers and 60 s each: it finished one
+  (example18, 24.9 s) and timed out on nine. This solver took 1.5-10.6 s on
+  each.

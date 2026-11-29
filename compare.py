@@ -61,7 +61,10 @@ def main():
     ap.add_argument('--other-name', default='other')
     ap.add_argument('--other-args', default='{}',
                     help='JSON dict of keyword arguments for the other Solver')
-    ap.add_argument('--only', default='', help='only instances whose path contains this')
+    ap.add_argument('--only', default='',
+                    help='only instances whose path contains one of these (comma-separated)')
+    ap.add_argument('--exclude', default='',
+                    help='skip instances whose path contains one of these (comma-separated)')
     ap.add_argument('--skip-ours', action='store_true',
                     help='do not run our solver (reuse an earlier run for it)')
     ap.add_argument('--tag', default='')
@@ -73,9 +76,15 @@ def main():
     files = []
     for folder in ('instances', 'additional-examples'):
         files += glob(os.path.join(ROOT, folder, '**', '*.txt'), recursive=True)
-    files = sorted((f for f in files if not f.endswith('-solution.txt')
-                    and args.only in os.path.relpath(f, ROOT).replace('\\', '/')),
-                   key=natural_key)
+    only = args.only.split(',')
+    exclude = [e for e in args.exclude.split(',') if e]
+
+    def wanted(f):
+        rel = os.path.relpath(f, ROOT).replace('\\', '/')
+        return (not f.endswith('-solution.txt') and any(o in rel for o in only)
+                and not any(e in rel for e in exclude))
+
+    files = sorted(filter(wanted, files), key=natural_key)
 
     rows = []
     for path in files:

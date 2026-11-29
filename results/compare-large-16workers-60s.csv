@@ -1,0 +1,11 @@
+instance,group,steps,users,ours_sat,ours_unique,ours_ms,ours_valid,other_sat,other_unique,other_ms,other_valid,agree
+instances/example16.txt,examples 16-19 (large),40,500,sat,no,7058,yes,unknown,,60604,,NO
+instances/example17.txt,examples 16-19 (large),50,500,sat,no,1803,yes,unknown,,60770,,NO
+instances/example18.txt,examples 16-19 (large),60,1000,unsat,,1539,,unsat,,24870,,yes
+instances/example19.txt,examples 16-19 (large),60,500,unsat,,5685,,unknown,,61093,,NO
+instances/4-constraint-hard/0.txt,instances/4-constraint-hard,60,500,sat,no,6283,yes,unknown,,60786,,NO
+instances/4-constraint-hard/1.txt,instances/4-constraint-hard,60,500,unsat,,5754,,unknown,,60774,,NO
+instances/4-constraint-hard/2.txt,instances/4-constraint-hard,60,500,sat,no,10644,yes,unknown,,61052,,NO
+instances/4-constraint-hard/3.txt,instances/4-constraint-hard,60,500,unsat,,10419,,unknown,,62043,,NO
+instances/4-constraint-hard/4.txt,instances/4-constraint-hard,60,500,unsat,,3832,,unknown,,60956,,NO
+instances/4-constraint-hard/5.txt,instances/4-constraint-hard,60,500,unsat,,6365,,unknown,,60707,,NO
