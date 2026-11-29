@@ -35,6 +35,11 @@ from ortools.sat.python import cp_model
 # Above this many (k+1)-subsets, at-most-k falls back to user indicators.
 MAX_PATTERN_SUBSETS = 5000
 
+# CP-SAT parameters applied to every solve. The model is purely Boolean, so
+# the linear relaxation is switched off, and one presolve pass is enough:
+# further passes cost more time than they save (see results/tuning).
+SOLVER_PARAMS = {'linearization_level': 0, 'max_presolve_iterations': 1}
+
 STEP_RE = re.compile(r'\bs(\d+)\b')
 USER_RE = re.compile(r'\bu(\d+)\b')
 TEAM_RE = re.compile(r'\(([^)]*)\)')
@@ -225,6 +230,7 @@ def Solver(filename, **kwargs):
 
     silent: if True, nothing is printed (default False).
     num_workers: number of search threads for CP-SAT (default: all cores).
+    solver_params: dict of CP-SAT parameters that override SOLVER_PARAMS.
 
     :return:
 
@@ -248,8 +254,11 @@ def Solver(filename, **kwargs):
 
         def solve():
             solver = cp_model.CpSolver()
+            params = dict(SOLVER_PARAMS, **kwargs.get('solver_params', {}))
             if kwargs.get('num_workers'):
-                solver.parameters.num_search_workers = kwargs['num_workers']
+                params['num_search_workers'] = kwargs['num_workers']
+            for name, value in params.items():
+                setattr(solver.parameters, name, value)
             status = solver.Solve(model)
             return solver, status
 
